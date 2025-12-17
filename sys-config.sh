@@ -29,7 +29,14 @@ done
 ############################################
 # 5.1.2 Group creation
 ############################################
+if ! getent group "$GROUP_NAME" > /dev/null; then
+	sudo groupadd "$GROUP_NAME"
+fi
 
+
+for user in "${USERS[@]}"; do
+	sudo usermod -aG "$GROUP_NAME" "$user"
+done
 
 ############################################
 # 5.1.3 Password configuration
