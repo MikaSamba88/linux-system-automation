@@ -1,4 +1,4 @@
-[UNIT]
+[Unit]
 Description=Grupp 5 Docker Listener Service
 Requires=docker.service
 After=docker.service
@@ -16,9 +16,9 @@ ExecStart=/usr/bin/docker run --name port-container \
 
 ExecStop=/usr/bin/docker stop port-container
 
-restart=always
+Restart=always
 RestartSec=10
 
 [Install]
-WantedBy=multi-user-target
+WantedBy=multi-user.target
 
