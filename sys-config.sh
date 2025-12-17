@@ -1,4 +1,6 @@
-#!/usr/bin/env -e bash
+#!/usr/bin/env bash
+
+set -e
 
 
 ############################################
@@ -80,7 +82,7 @@ EOF
 sudo chown root:root /etc/ssh/sshd_config.d/hardening.conf
 sudo chmod 644 /etc/sshd_config.d/hardening.conf
 
-sudo systemctl reload sshd
+sudo sshd -t
 
 if sudo sshd -t; then
 	echo -e "\nSSH configuration valid, reloading daemon"
