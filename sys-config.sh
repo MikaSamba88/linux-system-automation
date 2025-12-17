@@ -38,17 +38,42 @@
 ############################################
 # 5.2.1 System update
 ############################################
+<<<<<<< HEAD
 sudo apt update
+=======
+
+sudo apt update && sudo apt upgrade -y
+>>>>>>> 0f234362d2b94880e939c495e84ed0c180def72a
 
 ############################################
 # 5.2.2 SSH server
 ############################################
 
+# Install ssh 
+
+sudo apt install openssh-server
 
 ############################################
 # 5.2.3 SSH configuration
 ############################################
 
+# Ssh directories add & config
+
+sudo mkdir /etc/ssh/sshd_config.d/
+sudo chmod 775 /etc/ssh/sshd_config.d/
+
+# Configuration file modification
+
+sudo tee /etc/ssh/sshd_config.d/hardenig.conf > /dev/null << 'EOF'
+
+#Port Listens
+6622
+#Password
+PasswordAuthentication no
+#Permits
+PermitRootLogin no
+
+EOF
 
 ############################################
 # 5.2.4 Firewall (firewalld)
