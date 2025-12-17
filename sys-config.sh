@@ -60,7 +60,7 @@ sudo chmod 775 /etc/ssh/sshd_config.d/
 
 # Configuration file modification
 
-sudo tee /etc/ssh/sshd_config.d/hardenig.conf > /dev/null << 'EOF'
+sudo tee /etc/ssh/sshd_config.d/hardening.conf > /dev/null << 'EOF'
 
 #Port Listens
 Port 6622
@@ -72,6 +72,9 @@ PermitRootLogin no
 AllowUsers Victor Mika Fatimah Kabir Alex
 
 EOF
+
+sudo chown root:root /etc/ssh/sshd_config.d/hardening.conf
+sudo chmod 644 /etc/sshd_config.d/hardening.conf
 
 ############################################
 # 5.2.4 Firewall (firewalld)
