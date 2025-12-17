@@ -1,6 +1,9 @@
 #basImage med en liten Alpine Linux
 FROM alpine:latest
 
+#Installera Bash
+RUN apk add --no-cache bash
+
 #arbetskatalog för scriptet och för loggfilen
 WORKDIR /app
 
