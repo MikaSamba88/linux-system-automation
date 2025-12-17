@@ -63,11 +63,13 @@ sudo chmod 775 /etc/ssh/sshd_config.d/
 sudo tee /etc/ssh/sshd_config.d/hardenig.conf > /dev/null << 'EOF'
 
 #Port Listens
-6622
-#Password
+Port 6622
+#NoPassword Pubkey only
 PasswordAuthentication no
 #Permits
 PermitRootLogin no
+#Allow specific user
+AllowUsers Victor Mika Fatimah Kabir Alex
 
 EOF
 
