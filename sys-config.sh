@@ -69,7 +69,7 @@ PasswordAuthentication no
 #Permits
 PermitRootLogin no
 #Allow specific user
-AllowUsers Victor Mika Fatimah Kabir Alex
+AllowUsers Victor Mika Fatimah Kabir Axel
 
 EOF
 
