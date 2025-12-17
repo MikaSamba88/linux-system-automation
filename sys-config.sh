@@ -10,6 +10,11 @@ set -e
 # sudo apt install && sudo apt upgrade -y
 # sudo apt install docker -y 
 
+# Group and users configuration
+GROUP_NAME="Linux group5"
+USERS=("fatima" "axel" "victor" "mika" "kabir")
+SHARED_DIR="/opt/${GROUP_NAME}"
+
 ############################################
 # USERS AND GROUPS
 ############################################
@@ -109,4 +114,4 @@ sudo apt enable --now firewalld
 
 ############################################
 # 5.2.6 Docker permissions
-############################################
+git pull############################################
