@@ -1,10 +1,12 @@
-#!/usr/bin/env bash
+#!/usr/bin/env -e bash
 
 
 ############################################
 # GLOBAL CONFIG
 ############################################
 
+# sudo apt install && sudo apt upgrade -y
+# sudo apt install docker -y 
 
 ############################################
 # USERS AND GROUPS
@@ -47,7 +49,7 @@ sudo apt update && sudo apt upgrade -y
 
 # Install ssh 
 
-sudo apt install -y  openssh-server
+sudo apt install openssh-server -y
 sudo systemctl enable --now ssh 
 
 ############################################
@@ -84,7 +86,7 @@ if sudo sshd -t; then
 	echo -e "\nSSH configuration valid, reloading daemon"
 	sudo systemctl reload sshd
 else 
-	echo "ERROR - Invalid Configuration, aborting prcess"
+	echo "ERROR - Invalid Configuration, aborting process"
 	exit 1
 fi
 
@@ -92,6 +94,11 @@ fi
 # 5.2.4 Firewall (firewalld)
 ############################################
 
+
+# sudo ufw disable && sudo systemctl stop ufw
+ 
+sudo apt install -y firewalld
+sudo apt enable --now firewalld 
 
 ############################################
 # 5.2.5 Docker installation
