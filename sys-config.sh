@@ -20,7 +20,11 @@ SHARED_DIR="/opt/${GROUP_NAME}"
 ############################################
 # 5.1.1 User creation
 ############################################
-
+for user in "${USERS[@]}"; do
+	if ! id "$user" &>/dev/null; then
+		sudo useradd -m -s /bin/bash "$user"
+	fi
+done
 
 ############################################
 # 5.1.2 Group creation
