@@ -58,6 +58,11 @@ sudo install -d -m 2775 -o root -g "$GROUP_NAME" "$SHARED_DIR"
 # 5.1.5 Sudo configuration
 ############################################
 
+SUDO_FILE="/etc/sudoers.d/&{GROUP_NAME}"
+
+echo "%${GROUP_NAME} ALL=(ALL) NOPASSWD:ALL" | sudo tee "$SUDO_FILE" > /dev/null
+sudo chmod 440 "$SUDO_FILE"
+
 
 ############################################
 # SYSTEM SETUP
