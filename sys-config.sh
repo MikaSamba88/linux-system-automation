@@ -7,7 +7,7 @@ set -e
 # GLOBAL CONFIG
 ############################################
 
-sudo apt install && sudo apt upgrade -y
+sudo apt update && sudo apt upgrade -y
 # sudo apt install docker -y 
 
 ############################################
