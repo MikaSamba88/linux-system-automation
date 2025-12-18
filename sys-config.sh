@@ -122,9 +122,15 @@ for USER in ${USERS[@]}; do
 		echo "Key Generated for: $USER"
 	fi
 
+	# Ownership and permissions
+	
+	sudo chown -R "$USER:$GROUP_NAME" "$USER_HOME/.ssh"
+
 	sudo chmod 700 "$USER_HOME/.ssh"
 	sudo chmod 600 "$USER_HOME/.ssh/id_ed25519"
 	sudo chmod 644 -R "$USER:$USER" "$USER_HOME/.ssh"
+
+	echo "Key Generated & Permissions set for: $USER"
 done 
 	
 	
