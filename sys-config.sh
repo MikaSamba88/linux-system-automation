@@ -160,6 +160,8 @@ EOF
 
 sudo apt update
 
+sudo mkdir -p /etc/docker
+sudo chmod 755 /etc/docker
 sudo tee /etc/docker/daemon.json > /dev/null <<EOF
 {
   "ipv6": false,
