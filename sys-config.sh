@@ -112,12 +112,22 @@ else
 	exit 1
 fi
 
-for $USERS in ${GROUP_NAME}; do
-	echo "Generating Security Key for $USERS..."
+# Keygen for each user created in group
+
+for USER in ${USERS[@]}; do
+	USER_HOME"/home/$USER"
 	
+	if [ ! -f "$USER_HOME/.ssh/id_ed25519" ]; then
+		sudo -u "$USER" ssh-keygen -t ed25519 -N "" -f "$USER_HOME/.ssh/id_ed25519" -q
+		echo "Key Generated for: $USER"
+	fi
 
-
-
+	sudo chmod 700 "$USER_HOME/.ssh"
+	sudo chmod 600 "$USER_HOME/.ssh/id_ed25519"
+	sudo chmod 644 -R "$USER:$USER" "$USER_HOME/.ssh"
+done 
+	
+	
 ############################################
 # 5.2.4 Firewall (firewalld)
 ############################################
