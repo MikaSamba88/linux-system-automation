@@ -2,7 +2,7 @@
 
 
 #Port that we listening on.
-PORT=6622
+PORT=8080
 
 #Filen där data sparas i containern
 LOG_FILE="/app/data.log"
