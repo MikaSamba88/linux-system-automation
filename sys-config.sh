@@ -7,19 +7,20 @@ set -e
 # GLOBAL CONFIG
 ############################################
 
-# sudo apt install && sudo apt upgrade -y
+sudo apt update && sudo apt upgrade -y
 # sudo apt install docker -y 
-
-# Group and users configuration
-GROUP_NAME="Linux group5"
-USERS=("fatima" "axel" "victor" "mika" "kabir")
-SHARED_DIR="/opt/${GROUP_NAME}"
 
 ############################################
 # USERS AND GROUPS
 ############################################
 # 5.1.1 User creation
 ############################################
+
+# Group and users configuration
+GROUP_NAME="Linux-Group5"
+USERS=("Fatima" "Axel" "Victor" "Mika" "Kabir")
+SHARED_DIR="/opt/${GROUP_NAME}"
+
 for user in "${USERS[@]}"; do
 	if ! id "$user" &>/dev/null; then
 		sudo useradd -m -s /bin/bash "$user"
@@ -59,7 +60,7 @@ done
 # 5.2.1 System update
 ############################################
 
-sudo apt update && sudo apt upgrade -y
+# sudo apt update && sudo apt upgrade -y
 
 ############################################
 # 5.2.2 SSH server
@@ -69,6 +70,8 @@ sudo apt update && sudo apt upgrade -y
 
 sudo apt install openssh-server -y
 sudo systemctl enable --now ssh 
+
+echo "openssh-server installed and enabled"
 
 ############################################
 # 5.2.3 SSH configuration
@@ -96,7 +99,8 @@ AllowUsers Victor Mika Fatimah Kabir Axel
 EOF
 
 sudo chown root:root /etc/ssh/sshd_config.d/hardening.conf
-sudo chmod 644 /etc/sshd_config.d/hardening.conf
+sudo chmod 644 /etc/ssh/sshd_config.d/hardening.conf
+echo "ssh hardening.conf created"
 
 sudo sshd -t
 
@@ -116,7 +120,9 @@ fi
 # sudo ufw disable && sudo systemctl stop ufw
  
 sudo apt install -y firewalld
-sudo apt enable --now firewalld 
+echo "firewalld installed"
+sudo systemctl enable --now firewalld
+echo "firewalld enabled on boot"
 
 ############################################
 # 5.2.5 Docker installation
@@ -149,4 +155,3 @@ sudo systemctl enable --now docker
 
 ############################################
 # 5.2.6 Docker permissions
-git pull############################################
