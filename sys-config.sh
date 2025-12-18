@@ -118,6 +118,9 @@ for USER in ${USERS[@]}; do
 	USER_HOME="/home/$USER"
 	sudo chmod 700 "$USER_HOME/.ssh"
 	
+	sudo -u "$USER" mkdir -p "$USER_HOME/.ssh"
+	sudo chmod 700 "$USER_HOME/.ssh"	
+
 	if [ ! -f "$USER_HOME/.ssh/id_ed25519" ]; then
 		sudo -u "$USER" ssh-keygen -t ed25519 -N "" -f "$USER_HOME/.ssh/id_ed25519" -q
 		echo "Key Generated for: $USER"
@@ -125,11 +128,10 @@ for USER in ${USERS[@]}; do
 
 	# Ownership and permissions
 	
-	sudo chown -R "$USER:$GROUP_NAME" "$USER_HOME/.ssh"
-
-	#sudo chmod 700 "$USER_HOME/.ssh"
+	sudo chown -R "$USER:$USER" "$USER_HOME/.ssh"
 	sudo chmod 600 "$USER_HOME/.ssh/id_ed25519"
-	sudo chmod 644 -R "$USER:$USER" "$USER_HOME/.ssh"
+	sudo chmod 644 "$USER_HOME/.ssh/id_ed25519.pub"
+	sudo chmod 600 "$USER_HOME/.ssh/authorized_keys" 2>/dev/null || true
 
 	echo "Key Generated & Permissions set for: $USER"
 done 
