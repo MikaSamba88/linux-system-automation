@@ -43,6 +43,12 @@ done
 # 5.1.3 Password configuration
 ############################################
 
+for pass in $USERS; do
+
+        passwd $("$pass"DOE25-Grupp5)
+        echo "Password added for each users"
+done
+
 
 ############################################
 # 5.1.4 Shared directory
