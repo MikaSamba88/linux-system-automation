@@ -100,7 +100,6 @@ EOF
 
 sudo chown root:root /etc/ssh/sshd_config.d/hardening.conf
 sudo chmod 644 /etc/ssh/sshd_config.d/hardening.conf
-
 echo "ssh hardening.conf created"
 
 sudo sshd -t
