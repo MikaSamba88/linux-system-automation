@@ -116,13 +116,20 @@ fi
 # 5.2.4 Firewall (firewalld)
 ############################################
 
-
-# sudo ufw disable && sudo systemctl stop ufw
+#Disable UFW firewall 
+sudo systemctl stop ufw && sudo systemctl disable ufw
  
+#Install and activate firewalld
 sudo apt install -y firewalld
 echo "firewalld installed"
 sudo systemctl enable --now firewalld
 echo "firewalld enabled on boot"
+sudo systemctl status firewalld
+
+#Open port for SSH
+sudo firewall-cmd --permanent --add-port=6622/tcp
+sudo firewall-cmd --reload
+echo "Port 6622 added for ssh"
 
 ############################################
 # 5.2.5 Docker installation
