@@ -7,19 +7,20 @@ set -e
 # GLOBAL CONFIG
 ############################################
 
-# sudo apt install && sudo apt upgrade -y
+sudo apt install && sudo apt upgrade -y
 # sudo apt install docker -y 
-
-# Group and users configuration
-GROUP_NAME="Linux group5"
-USERS=("fatima" "axel" "victor" "mika" "kabir")
-SHARED_DIR="/opt/${GROUP_NAME}"
 
 ############################################
 # USERS AND GROUPS
 ############################################
 # 5.1.1 User creation
 ############################################
+
+# Group and users configuration
+GROUP_NAME="Linux-Group5"
+USERS=("Fatima" "Axel" "Victor" "Mika" "Kabir")
+SHARED_DIR="/opt/${GROUP_NAME}"
+
 for user in "${USERS[@]}"; do
 	if ! id "$user" &>/dev/null; then
 		sudo useradd -m -s /bin/bash "$user"
@@ -59,7 +60,7 @@ done
 # 5.2.1 System update
 ############################################
 
-sudo apt update && sudo apt upgrade -y
+# sudo apt update && sudo apt upgrade -y
 
 ############################################
 # 5.2.2 SSH server
@@ -76,7 +77,7 @@ sudo systemctl enable --now ssh
 
 # Ssh directories add & config
 
-sudo mkdir -p /etc/ssh/sshd_config.d/
+sudo mkdir -p /etc/ssh/sshd_config.d/ && touch /etc/ssh/sshd_config.d/
 sudo chmod 755 /etc/ssh/sshd_config.d/
 
 # Configuration file modification
@@ -96,7 +97,7 @@ AllowUsers Victor Mika Fatimah Kabir Axel
 EOF
 
 sudo chown root:root /etc/ssh/sshd_config.d/hardening.conf
-sudo chmod 644 /etc/sshd_config.d/hardening.conf
+sudo chmod 644 /etc/ssh/sshd_config.d/hardening.conf
 
 sudo sshd -t
 
