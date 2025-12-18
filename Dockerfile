@@ -14,7 +14,7 @@ COPY port.sh /app/
 RUN chmod +x /app/port.sh
 
 #exponera porten så vi kan få information
-EXPOSE 6622
+EXPOSE 8080
 
 #scriptet ska va entrypoint
 ENTRYPOINT ["/app/port.sh"]
