@@ -112,6 +112,12 @@ else
 	exit 1
 fi
 
+for $USERS in ${GROUP_NAME}; do
+	echo "Generating Security Key for $USERS..."
+	
+
+
+
 ############################################
 # 5.2.4 Firewall (firewalld)
 ############################################
