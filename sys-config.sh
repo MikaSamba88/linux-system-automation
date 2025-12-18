@@ -162,3 +162,39 @@ sudo systemctl enable --now docker
 
 ############################################
 # 5.2.6 Docker permissions
+############################################
+
+echo "Adding users to the docker group..."
+for user in "${USERS[@]}"; do
+	sudo usermod -aG docker "$user"
+done
+echo "Users added to docker group."
+
+############################################
+# 5.3 Docker Service
+############################################
+
+echo "Starting automation of Group 5 docker..."
+
+# 1. Bygg Docker-image
+sudo docker buildx build -t grupp5-image .
+
+# 2. Skapa mappen för data (för root eller user)
+sudo mkdir -p /var/log/grupp5_data
+sudo chmod 777 /var/log/grupp5_data
+
+# 3. Installera systemd-service-filen (kopierar den från projektmappen till /etc/systemd/system)
+sudo cp my-listener.service /etc/systemd/system/
+
+# 4. Aktivering av tjänsten
+sudo systemctl daemon-reload
+sudo systemctl enable --now my-listener.service
+
+# 5. Öppna port i brandväggen
+echo "open port 8080 for Docker listener..."
+sudo firewall-cmd --permanent --add-port=8080/tcp
+sudo firewall-cmd --reload
+
+echo "=============================================="
+echo "✅ SETUP FOR GRUPP 5 COMPLETE ✅"
+
