@@ -121,16 +121,22 @@ sudo systemctl stop ufw && sudo systemctl disable ufw
  
 #Install and activate firewalld
 sudo apt install -y firewalld
+echo
 echo "firewalld installed"
 sudo systemctl enable --now firewalld
+echo
 echo "firewalld enabled on boot"
 sudo systemctl status firewalld
 
-#Open port for SSH
+#Open port for SSH & Docker
 sudo firewall-cmd --permanent --add-port=6622/tcp
+sudo firewall-cmd --permanent --add-port=8080/tcp
 sudo firewall-cmd --reload
-echo "Port 6622 added for ssh"
-
+echo
+echo "Port 6622 added for ssh & 8080 for Docker"
+echo
+sudo firewall-cmd --list-ports
+echo
 ############################################
 # 5.2.5 Docker installation
 ############################################
@@ -154,12 +160,20 @@ EOF
 
 sudo apt update
 
+sudo tee /etc/docker/daemon.json > /dev/null <<EOF
+{
+  "ipv6": false,
+  "iptables": true
+}
+EOF
+
 #Installera Docker-paketen
 sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 
 #Starta och aktivera Docker
 sudo systemctl enable --now docker
 
+sudo systemctl restart docker
 ############################################
 # 5.2.6 Docker permissions
 ############################################
