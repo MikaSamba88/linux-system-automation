@@ -71,13 +71,15 @@ done
 sudo apt install openssh-server -y
 sudo systemctl enable --now ssh 
 
+echo "openssh-server installed and enabled"
+
 ############################################
 # 5.2.3 SSH configuration
 ############################################
 
 # Ssh directories add & config
 
-sudo mkdir -p /etc/ssh/sshd_config.d/ && touch /etc/ssh/sshd_config.d/
+sudo mkdir -p /etc/ssh/sshd_config.d/
 sudo chmod 755 /etc/ssh/sshd_config.d/
 
 # Configuration file modification
@@ -99,6 +101,8 @@ EOF
 sudo chown root:root /etc/ssh/sshd_config.d/hardening.conf
 sudo chmod 644 /etc/ssh/sshd_config.d/hardening.conf
 
+echo "ssh hardening.conf created"
+
 sudo sshd -t
 
 if sudo sshd -t; then
@@ -117,7 +121,9 @@ fi
 # sudo ufw disable && sudo systemctl stop ufw
  
 sudo apt install -y firewalld
-sudo apt enable --now firewalld 
+echo "firewalld installed"
+sudo systemctl enable --now firewalld
+echo "firewalld enabled on boot"
 
 ############################################
 # 5.2.5 Docker installation
@@ -126,4 +132,3 @@ sudo apt enable --now firewalld
 
 ############################################
 # 5.2.6 Docker permissions
-git pull############################################
