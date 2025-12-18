@@ -115,7 +115,7 @@ fi
 # Keygen for each user created in group
 
 for USER in ${USERS[@]}; do
-	USER_HOME"/home/$USER"
+	USER_HOME="/home/$USER"
 	
 	if [ ! -f "$USER_HOME/.ssh/id_ed25519" ]; then
 		sudo -u "$USER" ssh-keygen -t ed25519 -N "" -f "$USER_HOME/.ssh/id_ed25519" -q
