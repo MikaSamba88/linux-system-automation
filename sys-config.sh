@@ -125,6 +125,8 @@ for USER in ${USERS[@]}; do
 		sudo -u "$USER" ssh-keygen -t ed25519 -N "" -f "$USER_HOME/.ssh/id_ed25519" -q
 		echo "Key Generated for: $USER"
 	fi
+	
+	#ADD CODE TO ADD PUBKEYS INTO authorized_keys folder	
 
 	# Ownership and permissions
 	
