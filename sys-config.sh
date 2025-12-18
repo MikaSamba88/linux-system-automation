@@ -116,6 +116,7 @@ fi
 
 for USER in ${USERS[@]}; do
 	USER_HOME="/home/$USER"
+	sudo chmod 700 "$USER_HOME/.ssh"
 	
 	if [ ! -f "$USER_HOME/.ssh/id_ed25519" ]; then
 		sudo -u "$USER" ssh-keygen -t ed25519 -N "" -f "$USER_HOME/.ssh/id_ed25519" -q
@@ -126,7 +127,7 @@ for USER in ${USERS[@]}; do
 	
 	sudo chown -R "$USER:$GROUP_NAME" "$USER_HOME/.ssh"
 
-	sudo chmod 700 "$USER_HOME/.ssh"
+	#sudo chmod 700 "$USER_HOME/.ssh"
 	sudo chmod 600 "$USER_HOME/.ssh/id_ed25519"
 	sudo chmod 644 -R "$USER:$USER" "$USER_HOME/.ssh"
 
