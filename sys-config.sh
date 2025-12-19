@@ -3,6 +3,11 @@
 set -e
 
 
+echo "Enter initial password for all users:"
+read -s INITIAL_PASSWORD
+echo "Confirm password:"
+read -s CONFIRM_PASSWORD
+echo
 ############################################
 # GLOBAL CONFIG
 ############################################
@@ -43,12 +48,14 @@ done
 # 5.1.3 Password configuration
 ############################################
 
+if [[ "$INITIAL_PASSWORD" != "$CONFIRM_PASSWORD" ]]; then
+	echo "Passwords do not match. Exiting.."
+	exit 
+fi
 
-# Interactive and will pause the script for each user
-# Ask user in beginning of script which password to set for all?
 for user in "${USERS[@]}"; do
-	echo "Set password for $user"
-	sudo passwd "$user"
+	echo "Seting password for $user"
+	echo "$user:$INITIAL_PASSWORD" | sudo chpasswd
 	sudo passwd -e "$user"
 done
 
@@ -61,9 +68,7 @@ sudo install -d -m 2775 -o root -g "$GROUP_NAME" "$SHARED_DIR"
 # 5.1.5 Sudo configuration
 ############################################
 
-SUDO_FILE="/etc/sudoers.d/&{GROUP_NAME}"
-# Granting NOPASSWD:ALL gives full root access
-# %Linux-Group5 ALL=(ALL) ALL (Users must type sudo but still authenticates user by SSH)
+SUDO_FILE="/etc/sudoers.d/${GROUP_NAME}"
 echo "%${GROUP_NAME} ALL=(ALL) NOPASSWD:ALL" | sudo tee "$SUDO_FILE" > /dev/null
 sudo chmod 440 "$SUDO_FILE"
 
