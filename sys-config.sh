@@ -126,33 +126,27 @@ else
 	exit 1
 fi
 
-# Keygen for each user created in group
+# SSH folder for each user created in group
+echo
 
-for USER in ${USERS[@]}; do
-	USER_HOME="/home/$USER"
-	sudo chmod 700 "$USER_HOME/.ssh"
-	
-	sudo -u "$USER" mkdir -p "$USER_HOME/.ssh"
-	sudo chmod 700 "$USER_HOME/.ssh"	
+for user in "${USERS[@]}"; do
+    USER_HOME="/home/$user"
 
-	if [ ! -f "$USER_HOME/.ssh/id_ed25519" ]; then
-		sudo -u "$USER" ssh-keygen -t ed25519 -N "" -f "$USER_HOME/.ssh/id_ed25519" -q
-		echo "Key Generated for: $USER"
-	fi
-	
-	#ADD CODE TO ADD PUBKEYS INTO authorized_keys folder	
+    # Create .ssh directory and crete authorized_keys file if missing
+    sudo -u "$user" mkdir -p "$USER_HOME/.ssh"
+    sudo -u "$user" touch "$USER_HOME/.ssh/authorized_keys"
 
-	# Ownership and permissions
-	
-	sudo chown -R "$USER:$USER" "$USER_HOME/.ssh"
-	sudo chmod 600 "$USER_HOME/.ssh/id_ed25519"
-	sudo chmod 644 "$USER_HOME/.ssh/id_ed25519.pub"
-	sudo chmod 600 "$USER_HOME/.ssh/authorized_keys" 2>/dev/null || true
+    # Set ownership
+    sudo chown -R "$user:$user" "$USER_HOME/.ssh"
 
-	echo "Key Generated & Permissions set for: $USER"
-done 
-	
-	
+    # Set permissions
+    sudo chmod 700 "$USER_HOME/.ssh"
+    sudo chmod 600 "$USER_HOME/.ssh/authorized_keys"
+    
+    echo "SSH directory prepared for: $user"
+done
+
+echo	
 ############################################
 # 5.2.4 Firewall (firewalld)
 ############################################
