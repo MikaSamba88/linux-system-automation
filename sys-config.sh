@@ -2,7 +2,7 @@
 
 set -e
 
-
+echo "Script initialized..."
 echo "Enter initial password for all users:"
 read -s INITIAL_PASSWORD
 echo "Confirm password:"
@@ -169,9 +169,9 @@ echo "firewalld enabled on boot"
 sudo systemctl status firewalld
 
 #Open port for SSH & Docker
-sudo firewall-cmd --permanent --add-port=6622/tcp
-sudo firewall-cmd --permanent --add-port=8080/tcp
-sudo firewall-cmd --reload
+sudo firewall-cmd --permanent --add-port=6622/tcp 2>/dev/null || true
+sudo firewall-cmd --permanent --add-port=8080/tcp 2>/dev/null || true
+sudo firewall-cmd --reload 2>/dev/null || true
 echo
 echo "Port 6622 added for ssh & 8080 for Docker"
 echo
