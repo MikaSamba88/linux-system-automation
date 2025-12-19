@@ -104,7 +104,7 @@ PubkeyAuthentication yes
 #Permits
 PermitRootLogin no
 #Allow specific user
-AllowUsers Victor Mika Fatimah Kabir Axel
+AllowUsers Victor Mika Fatima Kabir Axel
 
 EOF
 
