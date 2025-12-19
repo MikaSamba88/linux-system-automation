@@ -1,13 +1,19 @@
 [Unit]
 Description=Grupp 5 Docker Listener Service
+# Kräver att Docker-daemonen är igång innan denna tjänst startar
 Requires=docker.service
 After=docker.service
 
 [Service]
 #rensa gamla containers för att undvika konflikt
+# Strecket (-) framför kommandona gör att tjänsten fortsätter även om de misslyckas
 ExecStartPre=-/usr/bin/docker stop port-container
 ExecStartPre=-/usr/bin/docker rm port-container	
 
+#start av containern
+# --name: Ger ett fast namn för att kunna referera till den i ExecStop/Pre
+# -p: Mappar port 8080 på host-maskinen till 8080 i containern
+# -v: Persisterar data/loggar från containern till VM:ens lagring
 
 ExecStart=/usr/bin/docker run --name port-container \
 	-p 8080:8080 \
@@ -16,8 +22,12 @@ ExecStart=/usr/bin/docker run --name port-container \
 
 ExecStop=/usr/bin/docker stop port-container
 
+#fördröjd start om crash
+# Startar om containern automatiskt om den kraschar
 Restart=always
+RestartSec=10
 
 [Install]
+# Gör att tjänsten startar automatiskt när systemet bootar
 WantedBy=multi-user.target
 
