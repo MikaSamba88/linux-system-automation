@@ -242,11 +242,6 @@ sudo cp my-listener.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now my-listener.service
 
-# 5. Öppna port i brandväggen
-echo "open port 8080 for Docker listener..."
-sudo firewall-cmd --permanent --add-port=8080/tcp
-sudo firewall-cmd --reload
-
 echo "=============================================="
 echo "✅ SETUP FOR GRUPP 5 COMPLETE ✅"
 
