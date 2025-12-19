@@ -10,7 +10,7 @@ LOG_FILE="/app/data.log"
 echo "Start listener on port $PORT" >> "$LOG_FILE" 2>&1
 
 while true; do
-	nc -lk -p $PORT | while read -r line; do
+	nc -l -p $PORT | while read -r line; do
 		TIMESTAMP=$(date "+%Y-%m-%d %H:%M:%S")
 		echo "[$TIMESTAMP] $line" | tee -a "$LOG_FILE"
 	done

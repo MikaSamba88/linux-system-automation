@@ -2,7 +2,7 @@
 FROM alpine:latest
 
 #Installera Bash
-RUN apk add --no-cache bash
+RUN apk add --no-cache bash netcat-openbsd
 
 #arbetskatalog för scriptet och för loggfilen
 WORKDIR /app
