@@ -9,7 +9,7 @@ ExecStartPre=-/usr/bin/docker stop port-container
 ExecStartPre=-/usr/bin/docker rm port-container	
 
 
-ExecStart=/usr/bin/docker run -d --name port-container \
+ExecStart=/usr/bin/docker run --name port-container \
 	-p 8080:8080 \
 	-v /var/log/grupp5_data:/app/data \
 	grupp5-image
