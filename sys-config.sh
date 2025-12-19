@@ -12,8 +12,7 @@ echo
 # GLOBAL CONFIG
 ############################################
 
-sudo apt update && sudo apt upgrade -y
-# sudo apt install docker -y 
+sudo apt update && sudo apt upgrade -y 
 
 ############################################
 # USERS AND GROUPS
@@ -76,10 +75,6 @@ sudo chmod 440 "$SUDO_FILE"
 ############################################
 # SYSTEM SETUP
 ############################################
-# 5.2.1 System update
-############################################
-
-# sudo apt update && sudo apt upgrade -y
 
 ############################################
 # 5.2.2 SSH server
