@@ -18,7 +18,7 @@ sudo apt update && sudo apt upgrade -y
 
 # Group and users configuration
 GROUP_NAME="Linux-Group5"
-USERS=("Fatima" "Axel" "Victor" "Mika" "Kabir")
+USERS=("Fatima" "Axel" "Victor" "Mika" "Kabir") #Lowercase usernames for best practice?
 SHARED_DIR="/opt/${GROUP_NAME}"
 
 for user in "${USERS[@]}"; do
@@ -43,6 +43,9 @@ done
 # 5.1.3 Password configuration
 ############################################
 
+
+# Interactive and will pause the script for each user
+# Ask user in beginning of script which password to set for all?
 for user in "${USERS[@]}"; do
 	echo "Set password for $user"
 	sudo passwd "$user"
@@ -59,7 +62,8 @@ sudo install -d -m 2775 -o root -g "$GROUP_NAME" "$SHARED_DIR"
 ############################################
 
 SUDO_FILE="/etc/sudoers.d/&{GROUP_NAME}"
-
+# Granting NOPASSWD:ALL gives full root access
+# %Linux-Group5 ALL=(ALL) ALL (Users must type sudo but still authenticates user by SSH)
 echo "%${GROUP_NAME} ALL=(ALL) NOPASSWD:ALL" | sudo tee "$SUDO_FILE" > /dev/null
 sudo chmod 440 "$SUDO_FILE"
 
