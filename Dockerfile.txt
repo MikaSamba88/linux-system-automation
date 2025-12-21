@@ -1,0 +1,12 @@
+
+
+RUN apt update && apt install -y netcat-openbsd && rm -rf /var/lib/apt/lists/*
+
+COPY socket-listener.sh /socket-listener.sh
+RUN chmod +x /socket-listener.sh
+
+VOLUME ["/data"]
+
+EXPOSE 8080
+
+ENTRYPOINT ["/socket-listener.sh"]
