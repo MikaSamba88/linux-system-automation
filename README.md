@@ -15,3 +15,4 @@
 * Script finish:
 
 - When the script has finished, admin has to ask for and then set each members ssh ".pub" key into the config system so each member can connect through ssh.
+- Note: To be able to run Docker without the use of "sudo", log in and out of your system OR run the command "newgrp Docker".
